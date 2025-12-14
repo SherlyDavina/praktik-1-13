@@ -1,0 +1,91 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', 'Tahoma', 'Geneva', 'Verdana', sans-serif;
+  line-height: 1.5;
+  color: #333;
+  background-color: #f8f9fa;
+}
+
+.App {
+  min-height: 100vh;
+}
+
+.App-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+section {
+  margin-bottom: 48px;
+}
+
+/* Layout section-header untuk rata kanan */
+.section-header {
+  display: flex;
+  justify-content: flex-end;  /* Rata kanan */
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 12px; /* agar jarak tombol dan judul nyaman */
+}
+
+/* Header judul tetap di kiri, tombol di kanan */
+.section-header h2 {
+  flex: 1;             /* agar judul mengisi ruang di kiri */
+  color: #333;
+  font-size: 1.75rem;
+  font-weight: 600;
+  text-align: left;    /* rata kiri untuk judul */
+}
+
+section h2 {
+  color: #333;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+/* Grid user card, vertikal responsive */
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+  gap: 20px;
+}
+
+/* Grid produk menggunakan flex column agar vertikal */
+.products-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .App-main {
+    padding: 24px 16px;
+  }
+
+  .section-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  section h2 {
+    font-size: 1.5rem;
+  }
+
+  .users-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+}
